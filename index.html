@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgba(204, 10, 10, 0.568);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin: 100px;
+            gap: 40px;
+        }
+        /* *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: black;
+            font: white ;
+        } */
+        .input-1{
+            width: 800px;
+            height: 70px;
+            font-size:20px;
+            background-color: rgba(0, 0, 0, 0.219);
+            color: white;
+            padding-left: 15px;
+            border-radius: 50px;
+            border: none;
+            text-decoration: none;
+            /* border: 2px solid grey; */
+        }
+        /* .input ::placeholder{
+            font-size: 200px;
+        } */
+        .butt{
+            width: 100px;
+            background-color: black;
+            color: white;
+            /* padding: 20px; */
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 50px;
+            background-color: black;
+            color: white;
+        
+        }
+        .butt:hover{
+            background-color: grey;
+        }
+        /* .apart{
+            width: 300px;
+            height: 50px;
+        } */
+        .input-2{
+                  width: 800px;
+            height: 70px;
+            font-size:20px;
+            background-color: rgba(0, 0, 0, 0.219);
+            color: white;
+            padding-left: 15px;
+            border-radius: 50px;
+            border: none;
+            text-decoration: none;
+        }
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <input class="input-1" type="text" placeholder="Enter text">
+    <button class="butt">click</button>
+
+
+    <div class="apart">
+        <input type="text" class="input-2">
+
+
+    
+
+    </div>
+    <img src="" id="MyImage" alt="">
+    
+</body>
+</html>
+<script>
+const button = document.getElementsByClassName("butt")[0];
+const input1 = document.getElementsByClassName("input-1")[0];
+const input2 = document.getElementsByClassName("input-2")[0];
+let imageAddress = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgOD3oMqMwdN0zouA-ZdIMOqZuZZnfIkp-oA&s'
+let image = document.getElementById('MyImage')
+image.src = imageAddress
+
+
+const badWords = ["bastard", "fool", "foolish", "goat", "idiot"];
+_
+button.addEventListener("click", function () {
+
+    let text = input1.value;
+    let words = text.split(" ");
+
+    for (let i = 0; i < words.length; i++) {
+        if (badWords.includes(words[i].toLowerCase())) {
+            words[i] = "*****";
+        }
+    }
+
+    input2.value = words.join(" ");
+});
+</script>
